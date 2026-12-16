@@ -3,8 +3,7 @@
 # Do not use this in production. Sample purpose only.
 
 # Author: Upkar Lidder (IBM)
-# Addtional Authors:
-# <your Github username>
+
 
 # Input:
 # p, principal amount
@@ -12,15 +11,19 @@
 # r, annual rate of interest
 
 # Output:
-# simple interest = p*t*r
+# simple interest = p*t*r / 100
 
-echo "Enter the principal:"
-read p
-echo "Enter rate of interest per year:"
-read r
-echo "Enter time period in years:"
-read t
+# Bound each factor so the product fits in signed 64-bit arithmetic.
+values=()
+for prompt in "the principal" "rate of interest per year" "time period in years"; do
+    echo "Enter $prompt:"
+    if ! IFS= read -r value || [[ ! $value =~ ^[0-9]{1,6}$ ]]; then
+        echo "Expected a non-negative whole number (1–6 digits)." >&2
+        exit 2
+    fi
+    values+=("$((10#$value))")
+done
 
-s=$(expr $p \* $t \* $r / 100)
-echo "The simple interest is: "
-echo $s
+interest=$((values[0] * values[1] * values[2] / 100))
+echo "The simple interest is:"
+echo "$interest"
