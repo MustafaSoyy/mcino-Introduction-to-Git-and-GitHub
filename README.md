@@ -2,7 +2,9 @@
 
 ## Simple Interest Calculator
 
-A calculator that calculates simple interest given principal, annual rate of interest and time period in years.
+Run `bash simple-interest.sh` and enter the principal, annual percentage rate and term in years. Each value accepts 1–6 decimal digits. Invalid input returns status 2. The result is truncated to a whole number.
+
+For example, 1000 at 5% for 2 years earns 100.
 
 ```
 Input:
@@ -10,7 +12,7 @@ Input:
    t, time period in years
    r, annual rate of interest
 Output
-   simple interest = p*t*r
+   simple interest = p*t*r / 100
 ```
 
 _© 2022 XYZ, Inc._
